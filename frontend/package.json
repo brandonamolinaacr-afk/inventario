@@ -1,0 +1,15 @@
+{
+    "name": "frontend",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "build": "tailwindcss -i ./src/input.css -o ./public/styles.css --minify",
+        "watch": "tailwindcss -i ./src/input.css -o ./public/styles.css --watch",
+        "serve": "serve ./public -l 5500"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.0.0",
+        "serve": "^14.2.0",
+        "tailwindcss": "^4.0.0"
+    }
+}
