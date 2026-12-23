@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventario</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="bg-surface text-brand min-h-screen">
+    <header class="border-b border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <h1 class="text-xl font-semibold">Inventario</h1>
+        <button id="btnNuevo" class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:opacity-95">
+          Nuevo producto
+        </button>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl space-y-4 px-4 py-6">
+      <section class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <input id="txtBuscar" type="search" placeholder="Buscar por nombre o descripción..."
+          class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm sm:col-span-2" />
+        <select id="selCategoria" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+          <option value="">Todas las categorías</option>
+        </select>
+      </section>
+
+      <!-- Vista escritorio: tabla -->
+      <section class="hidden overflow-x-auto rounded-xl border border-slate-200 bg-white md:block">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-slate-200 bg-slate-50 text-slate-600">
+            <tr>
+              <th class="px-4 py-3">Producto</th>
+              <th class="px-4 py-3">Categoría</th>
+              <th class="px-4 py-3">Precio</th>
+              <th class="px-4 py-3">Stock</th>
+              <th class="px-4 py-3 text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyProductos" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </section>
+
+      <!-- Vista móvil: tarjetas -->
+      <section id="cardsProductos" class="grid grid-cols-1 gap-3 md:hidden"></section>
+    </main>
+
+    <!-- Modal crear/editar -->
+    <dialog id="modalProducto" class="w-full max-w-lg rounded-xl border border-slate-200 p-0 backdrop:bg-slate-900/50">
+      <form id="formProducto" class="space-y-4 p-6">
+        <h2 id="modalTitulo" class="text-lg font-semibold">Nuevo producto</h2>
+        <input type="hidden" id="prodId" />
+        <div>
+          <label class="block text-sm font-medium">Nombre</label>
+          <input id="prodNombre" required maxlength="120" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Descripción</label>
+          <textarea id="prodDescripcion" rows="2" maxlength="500" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium">Precio</label>
+            <input id="prodPrecio" type="number" step="0.01" min="0" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Stock</label>
+            <input id="prodStock" type="number" min="0" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Categoría</label>
+          <select id="prodCategoriaId" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelar" class="rounded-lg border border-slate-300 px-4 py-2 text-sm">Cancelar</button>
+          <button type="submit" class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
